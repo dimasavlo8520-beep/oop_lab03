@@ -110,3 +110,4 @@ if __name__ == "__main__":
         w1.pin = "12"
     except ValueError as e:
         print("Ошибка:", e)
+print("bug")
