@@ -72,11 +72,22 @@ class Wallet:
     def calculate_total_expense(self):
         return sum(op[1] for op in self.__history if op[0] == "expense")
 
+
+    def transfer_to(self, other_wallet, amount, entered_pin):
+        if self.withdraw(amount, entered_pin, f"Перевод -> {other_wallet.owner}"):
+            other_wallet.deposit(amount, f"Перевод от {self.owner}")
+            return True
+        return False
+
+
+
+
     def display_info(self):
         print(f"\n--- Кошелек: {self.owner} ---")
         print(f"Баланс: {self.__cash:.2f} {self._currency}")
         print(f"Доходы: +{self.calculate_total_income():.2f} {self._currency}")
         print(f"Расходы: -{self.calculate_total_expense():.2f} {self._currency}")
+
 if __name__ == "__main__":
     w1 = Wallet("Дмитрий", "RUB", 5000, "1234")
     w2 = Wallet("Анна", "RUB", 12000, "4321")
