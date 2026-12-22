@@ -77,3 +77,25 @@ class Wallet:
         print(f"Баланс: {self.__cash:.2f} {self._currency}")
         print(f"Доходы: +{self.calculate_total_income():.2f} {self._currency}")
         print(f"Расходы: -{self.calculate_total_expense():.2f} {self._currency}")
+if __name__ == "__main__":
+    w1 = Wallet("Дмитрий", "RUB", 5000, "1234")
+    w2 = Wallet("Анна", "RUB", 12000, "4321")
+
+    w1.deposit(3500, "Стипендия")
+    w1.withdraw(1200, "1234", "Продукты")
+    w1.withdraw(500, "0000", "Неверный пин")
+    w1.withdraw(20000, "1234", "Ноутбук")
+
+    w1.display_info()
+    w2.display_info()
+
+    print("\nПроверка ошибок:")
+    try:
+        bad = Wallet("Тест", "RUB", -500, "1234")
+    except ValueError as e:
+        print("Ошибка:", e)
+
+    try:
+        w1.pin = "12"
+    except ValueError as e:
+        print("Ошибка:", e)
